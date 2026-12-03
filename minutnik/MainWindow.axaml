@@ -2,8 +2,126 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="680" d:DesignHeight="600"
         x:Class="minutnik.MainWindow"
-        Title="minutnik">
-    Welcome to Avalonia!
+        Title="Minutnik Pomodoro"
+        Width="680" Height="600"
+        MinWidth="560" MinHeight="540"
+        Background="#F4F6FA">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="40">
+        <StackPanel Spacing="6">
+            <TextBlock Text="Minutnik Pomodoro"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="#172033" />
+            <TextBlock Text="Pracuj w skupieniu. Odpoczywaj regularnie."
+                       FontSize="14"
+                       Foreground="#697386" />
+        </StackPanel>
+
+        <Border Grid.Row="1"
+                Margin="0,28,0,24"
+                Padding="32"
+                Background="White"
+                CornerRadius="20">
+            <StackPanel VerticalAlignment="Center" Spacing="26">
+                <TextBlock x:Name="PhaseText"
+                           Text="Praca"
+                           HorizontalAlignment="Center"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           Foreground="#4357C5" />
+
+                <Grid ColumnDefinitions="*,Auto,*">
+                    <TextBlock x:Name="TimeText"
+                               Grid.Column="0"
+                               Text="25:00"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               FontSize="72"
+                               FontWeight="Bold"
+                               Foreground="#172033" />
+                    <Border Grid.Column="1"
+                            Margin="24,0"
+                            Width="1"
+                            Height="66"
+                            Background="#E5E8EF" />
+                    <StackPanel Grid.Column="2"
+                                VerticalAlignment="Center"
+                                Spacing="4">
+                        <TextBlock x:Name="CycleCountText"
+                                   Text="0"
+                                   FontSize="34"
+                                   FontWeight="Bold"
+                                   Foreground="#172033" />
+                        <TextBlock Text="ukończone cykle"
+                                   FontSize="13"
+                                   Foreground="#697386" />
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Spacing="12">
+                    <Button x:Name="StartPauseButton"
+                            Content="Start"
+                            Click="StartPause_Click"
+                            Width="150"
+                            Height="46"
+                            Background="#4357C5"
+                            Foreground="White"
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            CornerRadius="10" />
+                    <Button Content="Reset"
+                            Click="Reset_Click"
+                            Width="110"
+                            Height="46"
+                            FontSize="15"
+                            CornerRadius="10" />
+                </StackPanel>
+
+                <Border Height="1" Background="#E5E8EF" />
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Spacing="32">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Praca (min)"
+                                   HorizontalAlignment="Center"
+                                   FontSize="13"
+                                   Foreground="#697386" />
+                        <NumericUpDown x:Name="WorkDuration"
+                                       Minimum="1"
+                                       Maximum="180"
+                                       Increment="1"
+                                       Value="25"
+                                       FormatString="0"
+                                       Width="112"
+                                       HorizontalContentAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Przerwa (min)"
+                                   HorizontalAlignment="Center"
+                                   FontSize="13"
+                                   Foreground="#697386" />
+                        <NumericUpDown x:Name="BreakDuration"
+                                       Minimum="1"
+                                       Maximum="180"
+                                       Increment="1"
+                                       Value="5"
+                                       FormatString="0"
+                                       Width="112"
+                                       HorizontalContentAlignment="Center" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="2"
+                   Text="Praca przechodzi automatycznie w przerwę"
+                   HorizontalAlignment="Center"
+                   FontSize="12"
+                   Foreground="#8992A3" />
+    </Grid>
 </Window>
