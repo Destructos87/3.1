@@ -1,0 +1,7 @@
+Zbuduj minutnik w tym projekcie Avalonia. Ma odmierzać 25 minut pracy, potem 5 minut przerwy, i liczyć skończone cykle. Obie długości mają być do zmiany w oknie. Jeden przycisk start/pauza, drugi reset. Czas widoczny jako mm:ss, licznik cykli widoczny obok. Po skończonej pracy przerwa ma ruszyć sama. Interfejs po polsku, nazwy w kodzie po angielsku, bez dodatkowych bibliotek. Cała logika wprost w pliku MainWindow.axaml.cs, bez osobnych klas pośredniczących.
+
+Polski tekst: 163 tokeny, 462 characterów
+
+Angielsku tekst: 118 tokens, 566 characters
+Data: 3.12.2026
+Nazwa narzędzia: gpt-4 / gpt-3.5-turbo / text-embedding-ada-002
